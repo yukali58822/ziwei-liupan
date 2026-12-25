@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import app from './worker.js';
-import { state, hash } from './key.js'; import { FIT } from './layout.js';
+import { state, hash } from './key.js'; import { FIT } from './prompt.js';
 
 // 使用紀錄資料庫：存在網站自己的 SQLite 裡，不需要另外建立 D1
 export class Store extends DurableObject {
