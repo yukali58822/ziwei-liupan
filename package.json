@@ -1,0 +1,1 @@
+{"name":"ziwei-liupan","private":true,"scripts":{"deploy":"wrangler deploy"},"devDependencies":{"wrangler":"4.177.0"},"cloudflare":{"bindings":{"DB":{"description":"使用紀錄資料庫，選 Create new 即可。"},"SETUP_KEY":{"description":"後台設定碼。自己打一串 12 個以上的英文加數字，並記下來；第一次進後台時要用。"}}}}
