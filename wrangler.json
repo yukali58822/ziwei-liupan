@@ -3,6 +3,10 @@
   "main": "index.js",
   "compatibility_date": "2025-10-08",
   "keep_vars": true,
+  "build": {
+    "command": "node build.mjs",
+    "watch_dir": "build.mjs"
+  },
   "durable_objects": {
     "bindings": [
       {
