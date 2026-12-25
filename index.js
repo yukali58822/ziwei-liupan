@@ -23,10 +23,21 @@ const open = stub => {
   return { prepare: q => stmt(q), batch: l => stub.run(l.map(s => [s.q, s.args])) };
 };
 
+// 設定碼：名稱的大小寫、空格、全形差異都接受
+const setupKey = async env => {
+  const n = Object.keys(env).find(k => k.normalize('NFKC').trim().toUpperCase().replace(/[\s-]+/g, '_') === 'SETUP_KEY');
+  let v = n && env[n];
+  if (v && typeof v.get === 'function') v = await v.get();
+  return typeof v === 'string' ? v.trim() : '';
+};
+
 let last = 0;
 export default {
   async fetch(req, env, ctx) {
-    const e = { SETUP_KEY: env.SETUP_KEY, DB: open(env.STORE.get(env.STORE.idFromName('main'))) };
+    const key = await setupKey(env);
+    // 只回報有沒有讀到設定碼，不顯示內容
+    if (new URL(req.url).pathname === '/api/setup-check') return Response.json({ key: !key ? 'missing' : key.length < 12 ? 'short' : 'ok' }, { headers: { 'cache-control': 'no-store' } });
+    const e = { SETUP_KEY: key, DB: open(env.STORE.get(env.STORE.idFromName('main'))) };
     const res = await app.fetch(req, e, ctx);
     if (Date.now() - last > 216e5) {
       last = Date.now();
