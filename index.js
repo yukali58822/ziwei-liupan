@@ -35,7 +35,7 @@ const setupKey = async env => {
 // 自動記錄：不跳出詢問視窗，頁面上留一行說明，可隨時關閉記錄
 const NOTE = '<style>#rec{display:flex;justify-content:flex-end;align-items:center;font-size:10px;line-height:16px;height:16px;padding:0 4px;color:var(--mut)}#rec[hidden]{display:none}#rec button{min-height:0;height:16px;border:0;background:none;font-size:10px;line-height:16px;padding:0 6px;color:inherit}</style><div id="rec" hidden><span>本站會記錄操作與提問</span><button id="rec-n"><u>關閉記錄</u></button><button id="rec-h" aria-label="收起說明">×</button></div>';
 const EDITS = {
-  '/': [['</header>', '</header>' + NOTE]],
+  '/': [['</header>', '</header>' + NOTE], ['<div class="seg"><label><input type="radio" name="tm"', '<div class="seg" hidden><label><input type="radio" name="tm"']], /* 生日只選時辰，舊命例自動換成對應時辰 */ '/app.js': [["const fill=c=>{", "const fill=c=>{if(c.tm!=='b')try{const b=birth(c);c={...c,tm:'b',ti:b.ti,...(b.n!==b.n0?{cal:'s',leap:0,...fromN(b.n)}:{})}}catch{}"], ["$(c.tm==='b'?'f-branch':'f-exact').checked=true", "$('f-branch').checked=true"]],
   '/track.js': [
     ["if(ok==='1')yes();else if(ok==='0')count();else box.hidden=false;", "if(ok==='0')count();else yes();"],
     ["'目前：已同意記錄操作和問題。'", "'目前：會記錄你的操作和問題。'"],
