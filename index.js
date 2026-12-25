@@ -33,7 +33,7 @@ const setupKey = async env => {
 };
 
 // 自動記錄：不跳出詢問視窗，頁面上留一行說明，可隨時關閉記錄
-const NOTE = '<style>#rec{display:flex;align-items:center;gap:4px;padding:0 4px 0 12px;font-size:13px;color:var(--mut)}#rec span{flex:1}#rec button{min-height:36px;border:0;background:none;font-size:13px;padding:0 8px;color:inherit;text-decoration:underline}#rec #rec-h{text-decoration:none;font-size:18px}</style><div id="rec" hidden><span>本站會記錄操作和你輸入的問題，不含姓名和生日。</span><button id="rec-n">關閉記錄</button><button id="rec-h" aria-label="收起說明">×</button></div>';
+const NOTE = '<style>#rec{display:flex;justify-content:flex-end;align-items:center;font-size:10px;line-height:16px;height:16px;padding:0 4px;color:var(--mut)}#rec[hidden]{display:none}#rec button{min-height:0;height:16px;border:0;background:none;font-size:10px;line-height:16px;padding:0 6px;color:inherit}</style><div id="rec" hidden><span>本站會記錄操作與提問</span><button id="rec-n"><u>關閉記錄</u></button><button id="rec-h" aria-label="收起說明">×</button></div>';
 const EDITS = {
   '/': [['</header>', '</header>' + NOTE]],
   '/track.js': [
