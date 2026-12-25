@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import app from './worker.js';
-import { state, hash } from './key.js'; import { FIT } from './prompt.js';
+import { state, hash } from './key.js'; import { FIT } from './prompt.js'; FIT['/'].push(['</title>', '</title><meta name="description" content="紫微斗數排盤：命盤、大限、流年、流月、流日，還有合盤與紫占。"><meta property="og:type" content="website"><meta property="og:title" content="紫微流盤"><meta property="og:description" content="紫微斗數排盤：命盤、大限、流年、流月、流日，還有合盤與紫占。">']);
 
 // 使用紀錄資料庫：存在網站自己的 SQLite 裡，不需要另外建立 D1
 export class Store extends DurableObject {
