@@ -1,0 +1,15 @@
+{
+  "name": "ziwei-liupan",
+  "main": "index.js",
+  "compatibility_date": "2025-10-08",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ziwei-log",
+      "database_id": "30bf1666-6fe6-4f95-9606-b2ba3cb5d6de"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
