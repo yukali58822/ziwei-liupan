@@ -32,6 +32,25 @@ const setupKey = async env => {
   return typeof v === 'string' ? v.trim() : '';
 };
 
+// 自動記錄：不跳出詢問視窗，頁面上留一行說明，可隨時關閉記錄
+const NOTE = '<style>#rec{display:flex;align-items:center;gap:4px;padding:0 4px 0 12px;font-size:13px;color:var(--mut)}#rec span{flex:1}#rec button{min-height:36px;border:0;background:none;font-size:13px;padding:0 8px;color:inherit;text-decoration:underline}#rec #rec-h{text-decoration:none;font-size:18px}</style><div id="rec" hidden><span>本站會記錄操作和你輸入的問題，不含姓名和生日。</span><button id="rec-n">關閉記錄</button><button id="rec-h" aria-label="收起說明">×</button></div>';
+const EDITS = {
+  '/': [['</header>', '</header>' + NOTE]],
+  '/track.js': [
+    ["if(ok==='1')yes();else if(ok==='0')count();else box.hidden=false;", "if(ok==='0')count();else yes();"],
+    ["'目前：已同意記錄操作和問題。'", "'目前：會記錄你的操作和問題。'"],
+    ["\nstate();\n}", "\nstate();const rec=document.getElementById('rec');rec.hidden=ok==='0'||g('zt-seen')==='1';document.getElementById('rec-h').onclick=()=>{rec.hidden=true;p('zt-seen','1')};document.getElementById('rec-n').onclick=()=>{ok='0';p('zt-ok','0');q=[];rec.hidden=true;state()};\n}"]
+  ],
+  '/admin': [['只有同意的訪客會出現操作和問題；不同意的人只計入匿名造訪。', '訪客預設會記錄操作和問題；自己關閉記錄的人只計入匿名造訪。']],
+  '/admin.js': [["'已同意訪客'", "'訪客人數'"], ["'不同意或未選擇'", "'已關閉記錄'"]]
+};
+const edit = async (path, res) => {
+  if (!EDITS[path] || res.status !== 200) return res;
+  let t = await res.text();
+  for (const [a, b] of EDITS[path]) t = t.replace(a, () => b);
+  return new Response(t, { headers: res.headers });
+};
+
 let last = 0;
 export default {
   async fetch(req, env, ctx) {
@@ -50,7 +69,7 @@ export default {
       }
     }
     const e = { SETUP_KEY: key, DB: open(env.STORE.get(env.STORE.idFromName('main'))) };
-    const res = await app.fetch(req, e, ctx);
+    const res = await edit(path, await app.fetch(req, e, ctx));
     if (Date.now() - last > 216e5) {
       last = Date.now();
       ctx.waitUntil(app.scheduled(null, e).catch(x => console.error(x)));
