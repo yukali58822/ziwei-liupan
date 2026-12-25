@@ -2,11 +2,18 @@
   "name": "ziwei-liupan",
   "main": "index.js",
   "compatibility_date": "2025-10-08",
-  "d1_databases": [
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "STORE",
+        "class_name": "Store"
+      }
+    ]
+  },
+  "migrations": [
     {
-      "binding": "DB",
-      "database_name": "ziwei-log",
-      "database_id": "30bf1666-6fe6-4f95-9606-b2ba3cb5d6de"
+      "tag": "v1",
+      "new_sqlite_classes": ["Store"]
     }
   ],
   "observability": {
