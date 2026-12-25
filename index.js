@@ -1,5 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import app from './worker.js';
+import { state, hash } from './key.js';
 
 // 使用紀錄資料庫：存在網站自己的 SQLite 裡，不需要另外建立 D1
 export class Store extends DurableObject {
@@ -34,9 +35,20 @@ const setupKey = async env => {
 let last = 0;
 export default {
   async fetch(req, env, ctx) {
-    const key = await setupKey(env);
+    let key = await setupKey(env);
+    const path = new URL(req.url).pathname;
     // 只回報有沒有讀到設定碼，不顯示內容
-    if (new URL(req.url).pathname === '/api/setup-check') return Response.json({ key: !key ? 'missing' : key.length < 12 ? 'short' : 'ok' }, { headers: { 'cache-control': 'no-store' } });
+    if (path === '/api/setup-check') return Response.json({ key: key.length >= 12 ? 'ok' : key ? 'short' : state }, { headers: { 'cache-control': 'no-store' } });
+    // 執行區沒有設定碼時，改用部署時留下的雜湊比對
+    if (key.length < 12 && hash) {
+      key = hash;
+      if (path === '/api/admin/setup' && req.method === 'POST') {
+        const typed = await req.clone().json().then(b => String(b.key ?? '').trim()).catch(() => '');
+        const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(typed));
+        const h = [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, '0')).join('');
+        key = h === hash ? typed : hash + ':no';
+      }
+    }
     const e = { SETUP_KEY: key, DB: open(env.STORE.get(env.STORE.idFromName('main'))) };
     const res = await app.fetch(req, e, ctx);
     if (Date.now() - last > 216e5) {
