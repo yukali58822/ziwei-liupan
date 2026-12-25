@@ -1,1 +1,0 @@
-{"name":"ziwei-liupan","main":"worker.js","compatibility_date":"2026-12-17","d1_databases":[{"binding":"DB","database_name":"ziwei-log","database_id":"00000000-0000-0000-0000-000000000000"}],"triggers":{"crons":["17 19 * * *"]},"observability":{"enabled":true}}
